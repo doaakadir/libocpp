@@ -102,7 +102,7 @@ void from_json(const json& j, BootNotificationResponse& k) {
     k.status = conversions::string_to_registration_status(j.at("status"));
     k.currentTime = ocpp::DateTime(std::string(j.at("currentTime")));
     // k.interval = j.at("interval");
-    constexpr int32_t kDefaultBootIntervalS = 61;
+    constexpr int32_t kDefaultBootIntervalS = 60;
     k.interval = j.contains("interval") ? j.at("interval").get<int32_t>()
                                         : kDefaultBootIntervalS;
 
