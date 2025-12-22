@@ -104,7 +104,7 @@ void from_json(const json& j, BootNotificationResponse& k) {
     // k.interval = j.at("interval");
     constexpr int32_t kDefaultBootIntervalS = 60;
     k.interval = j.contains("interval") ? j.at("interval").get<int32_t>()
-                                        : kDefaultBootIntervalS; 
+                                        : kDefaultBootIntervalS;
 
     // the optional parts of the message
 }
@@ -118,3 +118,6 @@ std::ostream& operator<<(std::ostream& os, const BootNotificationResponse& k) {
 
 } // namespace v16
 } // namespace ocpp
+
+
+//heyo
