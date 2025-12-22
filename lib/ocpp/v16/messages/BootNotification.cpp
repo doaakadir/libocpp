@@ -101,7 +101,9 @@ void from_json(const json& j, BootNotificationResponse& k) {
     // the required parts of the message
     k.status = conversions::string_to_registration_status(j.at("status"));
     k.currentTime = ocpp::DateTime(std::string(j.at("currentTime")));
-    k.interval = j.at("interval");
+    // k.interval = j.at("interval");
+    k.interval = j.contains("interval") ? j.at("interval").get<int32_t>()
+                                        : DEFAULT_BOOT_NOTIFICATION_INTERVAL_S;
 
     // the optional parts of the message
 }
