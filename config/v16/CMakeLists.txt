@@ -28,6 +28,7 @@ list(APPEND OCPP1_6_PROFILE_SCHEMAS
      Security.json
      PnC.json
      CostAndPrice.json
+     Custom.json
 )
 
 list(TRANSFORM OCPP1_6_PROFILE_SCHEMAS
