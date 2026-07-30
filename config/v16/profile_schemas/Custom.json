@@ -4,6 +4,16 @@
     "$comment": "This is just an example schema and can be modified according to custom requirements",
     "type": "object",
     "required": [],
-    "properties": {}
+    "properties": {
+      "Connector1QrPayload": {
+        "type": "string",
+        "description": "QR payload displayed for connector 1",
+        "readOnly": false
+      },
+      "Connector2QrPayload": {
+        "type": "string",
+        "description": "QR payload displayed for connector 2",
+        "readOnly": false
+      }
+    }
   }
-  
