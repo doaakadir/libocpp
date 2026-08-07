@@ -36,11 +36,12 @@ const auto DEFAULT_BOOT_NOTIFICATION_INTERVAL_S = 60; // fallback interval if Bo
 const auto DEFAULT_PRICE_NUMBER_OF_DECIMALS = 3;
 const auto DEFAULT_WAIT_FOR_SET_USER_PRICE_TIMEOUT_MS = 0;
 
-ChargePointImpl::ChargePointImpl(const std::string& config, const fs::path& share_path,
-                                 const fs::path& user_config_path, const fs::path& database_path,
-                                 const fs::path& sql_init_path, const fs::path& message_log_path,
-                                 const std::shared_ptr<EvseSecurity> evse_security,
-                                 const std::optional<SecurityConfiguration> security_configuration) :
+ChargePointImpl::ChargePointImpl(
+    const std::string& config, const fs::path& share_path, const fs::path& user_config_path,
+    const fs::path& database_path, const fs::path& sql_init_path, const fs::path& message_log_path,
+    const std::shared_ptr<EvseSecurity> evse_security,
+    const std::optional<SecurityConfiguration> security_configuration,
+    const std::function<void(const std::string& message, ocpp::MessageDirection direction)>& ocpp_messages_callback) :
     ocpp::ChargingStationBase(evse_security, security_configuration),
     bootreason(BootReasonEnum::PowerUp),
     initialized(false),
@@ -79,7 +80,8 @@ ChargePointImpl::ChargePointImpl(const std::string& config, const fs::path& shar
     if (this->configuration->getLogRotation()) {
         this->logging = std::make_shared<ocpp::MessageLogging>(
             this->configuration->getLogMessages(), this->message_log_path, "libocpp_16", log_to_console,
-            detailed_log_to_console, log_to_file, log_to_html, log_raw, log_security, session_logging, nullptr,
+            detailed_log_to_console, log_to_file, log_to_html, log_raw, log_security, session_logging,
+            ocpp_messages_callback,
             ocpp::LogRotationConfig(this->configuration->getLogRotationDateSuffix(),
                                     this->configuration->getLogRotationMaximumFileSize(),
                                     this->configuration->getLogRotationMaximumFileCount()),
@@ -93,7 +95,8 @@ ChargePointImpl::ChargePointImpl(const std::string& config, const fs::path& shar
     } else {
         this->logging = std::make_shared<ocpp::MessageLogging>(
             this->configuration->getLogMessages(), this->message_log_path, DateTime().to_rfc3339(), log_to_console,
-            detailed_log_to_console, log_to_file, log_to_html, log_raw, log_security, session_logging, nullptr);
+            detailed_log_to_console, log_to_file, log_to_html, log_raw, log_security, session_logging,
+            ocpp_messages_callback);
     }
 
     this->boot_notification_timer =

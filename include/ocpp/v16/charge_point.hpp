@@ -73,10 +73,14 @@ public:
     /// security_configuration must be set
     /// \param security_configuration specifies the file paths that are required to set up the internal evse_security
     /// implementation
+    /// \param ocpp_messages_callback Optional callback invoked for every sent and received OCPP message
+    /// together with its message direction.
     explicit ChargePoint(const std::string& config, const fs::path& share_path, const fs::path& user_config_path,
                          const fs::path& database_path, const fs::path& sql_init_path, const fs::path& message_log_path,
                          const std::shared_ptr<EvseSecurity> evse_security,
-                         const std::optional<SecurityConfiguration> security_configuration = std::nullopt);
+                         const std::optional<SecurityConfiguration> security_configuration = std::nullopt,
+                         const std::function<void(const std::string& message, ocpp::MessageDirection direction)>&
+                             ocpp_messages_callback = nullptr);
 
     ~ChargePoint();
 
